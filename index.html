@@ -163,15 +163,16 @@ const animEl=document.getElementById('anim');
 let firstGo=true,leaveT=null;
 function enter(){
   if(reduce)return;
-  animEl.animate([{opacity:0,transform:'translateX(22px)'},{opacity:1,transform:'none'}],{duration:650,easing:EASE,fill:'both'});
+  const view=document.querySelector('#screen main')||animEl;
+  view.animate([{opacity:0,transform:'translateX(22px)'},{opacity:1,transform:'none'}],{duration:650,easing:EASE,fill:'backwards'});
   const kids=[...document.querySelectorAll('#screen main > *')];
-  kids.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:600,delay:120+i*55,easing:EASE,fill:'both'}));
+  kids.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:600,delay:120+i*55,easing:EASE,fill:'backwards'}));
 }
 function leave(done){
   if(reduce){done();return}
   const kids=[...document.querySelectorAll('#screen main > *')];
   kids.forEach((el,i)=>el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px) scale(.985)'}],{duration:160,delay:Math.min(i*20,80),easing:'ease-in',fill:'forwards'}));
-  animEl.animate([{transform:'none'},{transform:'translateX(-10px)'}],{duration:180,easing:'ease-in',fill:'forwards'});
+  (document.querySelector('#screen main')||animEl).animate([{transform:'none'},{transform:'translateX(-10px)'}],{duration:180,easing:'ease-in',fill:'forwards'});
   clearTimeout(leaveT);leaveT=setTimeout(done,190);
 }
 function mountRoute(r){
