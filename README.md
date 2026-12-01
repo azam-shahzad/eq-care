@@ -23,3 +23,20 @@ eQ Care uses only these 8 font sizes. New screens must use them too.
 | 96px | Tablet wash timer only |
 
 Fonts: Manrope for titles and numbers, Inter for everything else.
+
+## Status colours (locked)
+
+These colours mean one thing only, on every screen. Always show the word next to the colour (● Late), never colour alone.
+
+| Colour | Status | Hex |
+|---|---|---|
+| Mint | Done | `#8fe6c3` |
+| Orange | Washing | `#f0834e` |
+| Gold | Waiting (vehicle is here) | `#f2c94c` |
+| Violet | Late (vehicle not here yet) | `#c89bff` |
+| Grey | Booked (not here yet, on time) | `#a9b3b8` |
+| Red | Overdue or error (money and systems only) | `#ffa8a8` |
+
+- A free bay has no status colour, only the word "Free".
+- Charts and sparklines use neutral cyan `#8fdcf2`, never a status colour.
+- Invoices follow the same meaning: Draft grey, Sent gold, Paid mint, Overdue red.
